@@ -1,6 +1,6 @@
 # cclaude
 
-Run [Claude Code](https://github.com/anthropics/claude-code) in an isolated [Apple Container](https://developer.apple.com/documentation/virtualization) — Claude can only access the current project directory, not the rest of your filesystem.
+Run [Claude Code](https://github.com/anthropics/claude-code) in an isolated [Apple Container](https://github.com/apple/container) — Claude can only access the current project directory, not the rest of your filesystem.
 
 ## Why
 
@@ -10,7 +10,7 @@ Claude's configuration and login state are shared with your host installation �
 
 ## Requirements
 
-- macOS with [Apple Container CLI](https://developer.apple.com/documentation/virtualization) installed
+- macOS with [Apple Container CLI](https://github.com/apple/container) installed
 - [Claude Code](https://github.com/anthropics/claude-code) installed and authenticated on the host (`claude` works in your terminal)
 
 ## Install

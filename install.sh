@@ -12,7 +12,7 @@ BIN_DIR="$HOME/.local/bin"
 
 if ! command -v container &>/dev/null; then
   echo "Error: Apple Container CLI is not installed." >&2
-  echo "Download it from: https://developer.apple.com/documentation/virtualization" >&2
+  echo "Download it from: https://github.com/apple/container" >&2
   exit 1
 fi
 
