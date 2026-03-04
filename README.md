@@ -10,10 +10,21 @@ Claude's configuration and login state are shared with your host installation â€
 
 ## Requirements
 
-- macOS with [Apple Container CLI](https://github.com/apple/container) installed
+- Mac with Apple Silicon
+- macOS 26 or later
 - [Claude Code](https://github.com/anthropics/claude-code) installed and authenticated on the host (`claude` works in your terminal)
 
-## Install
+## 1. Install Apple Container
+
+1. Download the latest installer from [github.com/apple/container/releases](https://github.com/apple/container/releases)
+2. Open the `.pkg` file and follow the prompts
+3. Start the container service:
+
+```bash
+container system start
+```
+
+## 2. Install cclaude
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Jahoda/cclaude/main/install.sh | bash
