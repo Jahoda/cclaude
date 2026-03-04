@@ -16,7 +16,7 @@ Claude's configuration and login state are shared with your host installation â€
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/USER/cclaude/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Jahoda/cclaude/main/install.sh | bash
 ```
 
 Then make sure `~/.local/bin` is in your PATH:

@@ -5,7 +5,7 @@ set -euo pipefail
 # Installs cclaude, a wrapper that runs Claude Code in an isolated Apple Container.
 # Claude can only access the current project directory — not the rest of your filesystem.
 #
-# Usage: curl -fsSL https://raw.githubusercontent.com/USER/cclaude/main/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/Jahoda/cclaude/main/install.sh | bash
 
 SHARE_DIR="$HOME/.local/share/cclaude"
 BIN_DIR="$HOME/.local/bin"
