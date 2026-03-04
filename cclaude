@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+
+SHARE_DIR="$HOME/.local/share/cclaude"
+LAST_BUILD="$SHARE_DIR/.last-build"
+
+if ! command -v container &>/dev/null; then
+  echo "Error: Apple Container CLI is not installed" >&2
+  exit 1
+fi
+
+if [ ! -d "$SHARE_DIR" ]; then
+  echo "Error: cclaude is not installed. Run install.sh first." >&2
+  exit 1
+fi
+
+# Auto-rebuild image if older than 7 days
+if [ ! -f "$LAST_BUILD" ] || [ -n "$(find "$LAST_BUILD" -mtime +7 2>/dev/null)" ]; then
+  echo "Updating claude-code image..."
+  container build -t claude-code:latest "$SHARE_DIR" && touch "$LAST_BUILD"
+fi
+
+# Ensure ~/.claude.json exists so the volume mount doesn't fail
+touch "$HOME/.claude.json"
+
+ARGS=(
+  --rm
+  --memory 4g --cpus 4
+  --env NO_UPDATE_NOTIFIER=1
+  --volume "$HOME/.claude:/home/node/.claude"
+  --volume "$HOME/.claude.json:/home/node/.claude.json"
+  --volume "$(pwd):$(pwd)"
+  --workdir "$(pwd)"
+)
+
+if [ -n "${1:-}" ]; then
+  container run "${ARGS[@]}" claude-code:latest -p "$*"
+else
+  container run --interactive --tty "${ARGS[@]}" claude-code:latest
+fi
